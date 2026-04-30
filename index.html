@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Form UMKM | Bakso Pak Hafidz</title>
+  <!-- Tailwind CSS + Font Awesome + Google Fonts (Inter) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+    
+    /* Animasi fade-in untuk container utama */
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in-up {
+      animation: fadeInUp 0.5s ease-out forwards;
+    }
+
+    /* Hover scale smooth untuk card produk */
+    .product-card {
+      transition: all 0.25s ease-in-out;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 25px -12px rgba(0, 0, 0, 0.15), 0 4px 10px -4px rgba(0, 0, 0, 0.05);
+      border-color: #2c7a4d;
+    }
+    
+    /* Efek fokus pada input */
+    input, textarea, select {
+      transition: all 0.2s;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: #2c7a4d;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+      outline: none;
+    }
+
+    /* Tombol dengan hover animasi */
+    .btn-submit {
+      transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
+    }
+    .btn-submit:hover {
+      transform: scale(1.02);
+      background-color: #1e5a3a;
+      box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-reset {
+      transition: all 0.2s;
+    }
+    .btn-reset:hover {
+      background-color: #f1f5f9;
+      transform: translateY(-2px);
+    }
+
+    /* Background gradien lembut hijau-biru UMKM */
+    body {
+      background: linear-gradient(135deg, #e6f7ec 0%, #d1e7dd 100%);
+    }
+  </style>
+</head>
+<body class="py-8 px-4 md:py-12 md:px-6 antialiased">
+
+  <div class="max-w-5xl mx-auto fade-in-up">
+    <!-- Header dengan ikon dan judul -->
+    <div class="text-center mb-8 md:mb-10">
+      <div class="inline-flex items-center justify-center bg-white/80 backdrop-blur-sm rounded-2xl p-3 shadow-md mb-4">
+        <i class="fas fa-utensils text-4xl text-emerald-700"></i>
+      </div>
+      <h1 class="text-3xl md:text-4xl font-extrabold text-gray-800 tracking-tight">✨ Registrasi <span class="text-emerald-700">UMKM</span> Digital</h1>
+      <p class="text-gray-600 mt-2 max-w-md mx-auto">Lengkapi data usaha Anda untuk bergabung dengan ekosistem UMKM modern</p>
+    </div>
+
+    <!-- Form Utama -->
+    <form id="umkmForm" class="bg-white/95 backdrop-blur-sm rounded-2xl shadow-2xl overflow-hidden border border-white/50 transition-all duration-300">
+      <!-- Bagian header gradient hijau -->
+      <div class="bg-gradient-to-r from-emerald-700 to-teal-600 px-6 py-4 md:px-8">
+        <div class="flex items-center gap-3 text-white">
+          <i class="fas fa-building text-xl"></i>
+          <h2 class="text-xl font-bold tracking-wide">Profil Usaha & Pemilik</h2>
+          <span class="ml-auto text-xs bg-white/20 px-3 py-1 rounded-full">UMKM Unggulan</span>
+        </div>
+      </div>
+
+      <div class="p-6 md:p-8 space-y-8">
+        <!-- Grid 2 kolom untuk informasi utama -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Nama UMKM -->
+          <div class="space-y-1.5">
+            <label class="flex items-center gap-2 text-gray-700 font-semibold text-sm"><i class="fas fa-store text-emerald-600 w-4"></i> Nama UMKM <span class="text-red-500">*</span></label>
+            <input type="text" name="namaUmkm" required value="bakso pak hafidz" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-emerald-500 bg-gray-50/60">
+          </div>
+          <!-- Nama Pemilik -->
+          <div class="space-y-1.5">
+            <label class="flex items-center gap-2 text-gray-700 font-semibold text-sm"><i class="fas fa-user text-emerald-600 w-4"></i> Nama Pemilik <span class="text-red-500">*</span></label>
+            <input type="text" name="namaPemilik" required value="hafidz Raffi Rabbani" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-emerald-500 bg-gray-50/60">
+          </div>
+          <!-- Alamat Lengkap -->
+          <div class="space-y-1.5">
+            <label class="flex items-center gap-2 text-gray-700 font-semibold text-sm"><i class="fas fa-map-marker-alt text-emerald-600 w-4"></i> Alamat Lengkap <span class="text-red-500">*</span></label>
+            <input type="text" name="alamat" required value="jl.cempaka atas" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-emerald-500">
+          </div>
+          <!-- No HP / WhatsApp -->
+          <div class="space-y-1.5">
+            <label class="flex items-center gap-2 text-gray-700 font-semibold text-sm"><i class="fab fa-whatsapp text-emerald-600 w-4"></i> No. HP / WhatsApp <span class="text-red-500">*</span></label>
+            <input type="tel" name="noHp" required value="081413423152" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-emerald-500">
+          </div>
+          <!-- Email (opsional) -->
+          <div class="space-y-1.5">
+            <label class="flex items-center gap-2 text-gray-700 font-semibold text-sm"><i class="fas fa-envelope text-emerald-600 w-4"></i> Email (opsional)</label>
+            <input type="email" name="email" value="hafidz.raffi07@gmail.com" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-emerald-500">
+            <p class="text-xs text-gray-400">Kami akan mengirim informasi penting</p>
+          </div>
+          <!-- Kategori Usaha -->
+          <div class="space-y-1.5">
+            <label class="flex items-center gap-2 text-gray-700 font-semibold text-sm"><i class="fas fa-tag text-emerald-600 w-4"></i> Kategori Usaha <span class="text-red-500">*</span></label>
+            <select name="kategori" required class="w-full px-4 py-3 border border-gray-200 rounded-xl bg-white focus:ring-2 focus:ring-emerald-500">
+              <option value="makanan" selected>🍜 Makanan</option>
+              <option value="minuman">🥤 Minuman</option>
+              <option value="fashion">👕 Fashion</option>
+              <option value="kerajinan">🎨 Kerajinan</option>
+              <option value="jasa">💼 Jasa & Lainnya</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Deskripsi Usaha & Jam Operasional (2 kolom) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-1.5">
+            <label class="flex items-center gap-2 text-gray-700 font-semibold text-sm"><i class="fas fa-paragraph text-emerald-600"></i> Deskripsi Usaha <span class="text-red-500">*</span></label>
+            <textarea name="deskripsiUsaha" rows="3" required class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-emerald-500 resize-none">tempat makan bakso sederhana dan enak</textarea>
+          </div>
+          <div class="space-y-1.5">
+            <label class="flex items-center gap-2 text-gray-700 font-semibold text-sm"><i class="fas fa-clock text-emerald-600"></i> Jam Operasional <span class="text-red-500">*</span></label>
+            <input type="text" name="jamOperasional" required value="13.00-20.00" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-emerald-500" placeholder="Contoh: 08.00 - 21.00">
+            <p class="text-xs text-gray-400">Format: 13.00-20.00 (buka - tutup)</p>
+          </div>
+        </div>
+
+        <!-- ========= BAGIAN PRODUK: Daftar Produk (3 varian) dengan Nama Produk, Harga, Deskripsi Singkat ========= -->
+        <div class="border-t border-emerald-100 pt-6 mt-2">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div class="flex items-center gap-3">
+              <i class="fas fa-boxes text-2xl text-emerald-700"></i>
+              <h3 class="text-xl font-bold text-gray-800">📋 Daftar Produk Unggulan</h3>
+              <span class="bg-emerald-100 text-emerald-800 text-xs px-2.5 py-1 rounded-full font-medium">3 menu andalan</span>
+            </div>
+            <!-- Ringkasan tambahan untuk memenuhi "Daftar Produk: bakso komplit, bakso beranak, bakso mercon" -->
+            <div class="text-sm text-emerald-700 bg-emerald-50 px-4 py-1.5 rounded-full shadow-inner">
+              <i class="fas fa-list-ul mr-1"></i> bakso komplit, bakso beranak, bakso mercon
+            </div>
+          </div>
+          <p class="text-sm text-gray-500 mb-6 flex items-center gap-2"><i class="fas fa-info-circle text-emerald-500"></i> Setiap produk memiliki nama, harga, dan deskripsi unik. Lengkapi dengan jujur agar menarik pelanggan.</p>
+
+          <!-- 3 Card Produk dengan efek hover, masing-masing berisi Nama Produk, Harga, Deskripsi singkat -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Produk 1: Bakso Komplit -->
+            <div class="product-card bg-white border border-gray-200 rounded-2xl p-5 shadow-sm transition-all duration-300 hover:shadow-xl hover:border-emerald-300">
+              <div class="flex items-start justify-between mb-3">
+                <div class="flex items-center gap-2 bg-emerald-50 px-2.5 py-1 rounded-full">
+                  <i class="fas fa-crown text-amber-500 text-sm"></i>
+                  <span class="text-xs font-semibold text-emerald-800">Best Seller</span>
+                </div>
+                <i class="fas fa-drumstick-bite text-2xl text-emerald-600"></i>
+              </div>
+              <div class="space-y-4">
+                <div>
+                  <label class="text-xs font-semibold text-gray-600 block mb-1.5"><i class="fas fa-tag mr-1"></i> Nama Produk</label>
+                  <input type="text" name="produk_nama_1" value="bakso komplit" class="w-full px-3 py-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-emerald-400 bg-gray-50 text-sm">
+                </div>
+                <div>
+                  <label class="text-xs font-semibold text-gray-600 block mb-1.5"><i class="fas fa-coins mr-1"></i> Harga (Rp)</label>
+                  <div class="relative">
+                    <span class="absolute left-3 top-2.5 text-gray-500 text-sm">Rp</span>
+                    <input type="number" name="produk_harga_1" value="10000" class="w-full pl-9 pr-3 py-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-emerald-400 text-sm">
+                  </div>
+                </div>
+                <div>
+                  <label class="text-xs font-semibold text-gray-600 block mb-1.5"><i class="fas fa-pen-fancy mr-1"></i> Deskripsi Singkat</label>
+                  <textarea name="produk_deskripsi_1" rows="2" class="w-full px-3 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-emerald-400 text-sm resize-none">bakso tanpa tepung, full daging sapi dan halal</textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Produk 2: Bakso Beranak -->
+            <div class="product-card bg-white border border-gray-200 rounded-2xl p-5 shadow-sm transition-all duration-300 hover:shadow-xl hover:border-emerald-300">
+              <div class="flex items-start justify-between mb-3">
+                <div class="flex items-center gap-2 bg-amber-50 px-2.5 py-1 rounded-full">
+                  <i class="fas fa-fire text-orange-500 text-sm"></i>
+                  <span class="text-xs font-semibold text-amber-700">Paling Laris</span>
+                </div>
+                <i class="fas fa-egg text-2xl text-emerald-600"></i>
+              </div>
+              <div class="space-y-4">
+                <div>
+                  <label class="text-xs font-semibold text-gray-600 block mb-1.5"><i class="fas fa-tag mr-1"></i> Nama Produk</label>
+                  <input type="text" name="produk_nama_2" value="bakso beranak" class="w-full px-3 py-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-emerald-400 bg-gray-50 text-sm">
+                </div>
+                <div>
+                  <label class="text-xs font-semibold text-gray-600 block mb-1.5"><i class="fas fa-coins mr-1"></i> Harga (Rp)</label>
+                  <div class="relative">
+                    <span class="absolute left-3 top-2.5 text-gray-500 text-sm">Rp</span>
+                    <input type="number" name="produk_harga_2" value="15000" class="w-full pl-9 pr-3 py-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-emerald-400 text-sm">
+                  </div>
+                </div>
+                <div>
+                  <label class="text-xs font-semibold text-gray-600 block mb-1.5"><i class="fas fa-pen-fancy mr-1"></i> Deskripsi Singkat</label>
+                  <textarea name="produk_deskripsi_2" rows="2" class="w-full px-3 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-emerald-400 text-sm resize-none">bakso tanpa tepung, full daging sapi dan halal</textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Produk 3: Bakso Mercon -->
+            <div class="product-card bg-white border border-gray-200 rounded-2xl p-5 shadow-sm transition-all duration-300 hover:shadow-xl hover:border-emerald-300">
+              <div class="flex items-start justify-between mb-3">
+                <div class="flex items-center gap-2 bg-red-50 px-2.5 py-1 rounded-full">
+                  <i class="fas fa-pepper-hot text-red-500 text-sm"></i>
+                  <span class="text-xs font-semibold text-red-700">Level Pedas</span>
+                </div>
+                <i class="fas fa-pepper-hot text-2xl text-emerald-600"></i>
+              </div>
+              <div class="space-y-4">
+                <div>
+                  <label class="text-xs font-semibold text-gray-600 block mb-1.5"><i class="fas fa-tag mr-1"></i> Nama Produk</label>
+                  <input type="text" name="produk_nama_3" value="bakso mercon" class="w-full px-3 py-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-emerald-400 bg-gray-50 text-sm">
+                </div>
+                <div>
+                  <label class="text-xs font-semibold text-gray-600 block mb-1.5"><i class="fas fa-coins mr-1"></i> Harga (Rp)</label>
+                  <div class="relative">
+                    <span class="absolute left-3 top-2.5 text-gray-500 text-sm">Rp</span>
+                    <input type="number" name="produk_harga_3" value="17000" class="w-full pl-9 pr-3 py-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-emerald-400 text-sm">
+                  </div>
+                </div>
+                <div>
+                  <label class="text-xs font-semibold text-gray-600 block mb-1.5"><i class="fas fa-pen-fancy mr-1"></i> Deskripsi Singkat</label>
+                  <textarea name="produk_deskripsi_3" rows="2" class="w-full px-3 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-emerald-400 text-sm resize-none">bakso tanpa tepung, full daging sapi dan halal</textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Catatan tambahan menunjukkan deskripsi singkat default untuk semua produk -->
+          <div class="mt-5 text-xs bg-emerald-50/70 p-3 rounded-xl flex items-start gap-2 text-gray-600 border border-emerald-100">
+            <i class="fas fa-check-circle text-emerald-600 mt-0.5"></i>
+            <span>Setiap produk dilengkapi dengan deskripsi: <strong class="text-emerald-800">"bakso tanpa tepung, full daging sapi dan halal"</strong> — Anda dapat mengeditnya sesuai kebutuhan.</span>
+          </div>
+        </div>
+
+        <!-- Tombol aksi: Reset & Simpan -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-end pt-4 border-t border-gray-100">
+          <button type="reset" class="btn-reset px-6 py-3 rounded-xl border border-gray-300 text-gray-700 font-medium bg-white hover:bg-gray-100 transition-all flex items-center justify-center gap-2 shadow-sm">
+            <i class="fas fa-undo-alt"></i> Reset Form
+          </button>
+          <button type="submit" class="btn-submit px-8 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold shadow-lg flex items-center justify-center gap-2">
+            <i class="fas fa-save"></i> Simpan Data UMKM
+          </button>
+        </div>
+        <p class="text-center text-xs text-gray-400 mt-4">* Data akan ditampilkan di konsol (simulasi) — semua informasi tersimpan secara lokal.</p>
+      </div>
+    </form>
+
+    <!-- Footer dekoratif -->
+    <div class="text-center text-sm text-gray-600 mt-8 flex flex-wrap justify-center gap-3">
+      <div class="bg-white/60 backdrop-blur-sm px-5 py-2 rounded-full inline-flex items-center gap-2 shadow-sm">
+        <i class="fas fa-mobile-alt text-emerald-600"></i>
+        <span>Responsif Mobile</span>
+      </div>
+      <div class="bg-white/60 backdrop-blur-sm px-5 py-2 rounded-full inline-flex items-center gap-2 shadow-sm">
+        <i class="fas fa-leaf text-emerald-600"></i>
+        <span>Warna Hijau UMKM</span>
+      </div>
+      <div class="bg-white/60 backdrop-blur-sm px-5 py-2 rounded-full inline-flex items-center gap-2 shadow-sm">
+        <i class="fas fa-heart text-rose-500"></i>
+        <span>Dukungan untuk Bakso Lokal</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript untuk interaksi (simulasi simpan, reset, notifikasi modern) -->
+  <script>
+    (function(){
+      const form = document.getElementById('umkmForm');
+      
+      // Helper menampilkan toast custom
+      function showToast(message, type = 'success') {
+        let container = document.querySelector('.toast-custom');
+        if (!container) {
+          container = document.createElement('div');
+          container.className = 'toast-custom fixed bottom-5 right-5 z-50 flex flex-col gap-2';
+          document.body.appendChild(container);
+        }
+        
+        const toast = document.createElement('div');
+        const bgClass = type === 'success' ? 'border-l-emerald-500 bg-white' : 'border-l-amber-500 bg-white';
+        toast.className = `flex items-center gap-3 shadow-xl rounded-xl px-5 py-3 border-l-8 ${bgClass} transform transition-all duration-300 animate-slide-in`;
+        const icon = type === 'success' ? '<i class="fas fa-check-circle text-emerald-600 text-xl"></i>' : '<i class="fas fa-exclamation-triangle text-amber-500 text-xl"></i>';
+        toast.innerHTML = `
+          ${icon}
+          <span class="text-gray-800 font-medium text-sm">${message}</span>
+          <button class="ml-3 text-gray-400 hover:text-gray-700"><i class="fas fa-times"></i></button>
+        `;
+        container.appendChild(toast);
+        
+        const closeBtn = toast.querySelector('button');
+        closeBtn.addEventListener('click', () => toast.remove());
+        setTimeout(() => { if(toast.parentNode) toast.remove(); }, 4500);
+      }
+      
+      // Animasi slide untuk toast
+      const styleAnim = document.createElement('style');
+      styleAnim.textContent = `
+        @keyframes slideInRight {
+          0% { opacity: 0; transform: translateX(50px); }
+          100% { opacity: 1; transform: translateX(0); }
+        }
+        .animate-slide-in {
+          animation: slideInRight 0.25s ease forwards;
+        }
+      `;
+      document.head.appendChild(styleAnim);
+      
+      // Event submit form
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        // Kumpulkan data
+        const namaUMKM = form.querySelector('[name="namaUmkm"]').value.trim();
+        const pemilik = form.querySelector('[name="namaPemilik"]').value.trim();
+        const alamat = form.querySelector('[name="alamat"]').value.trim();
+        const noHp = form.querySelector('[name="noHp"]').value.trim();
+        const jamOperasional = form.querySelector('[name="jamOperasional"]').value.trim();
+        const deskripsiUsaha = form.querySelector('[name="deskripsiUsaha"]').value.trim();
+        const kategori = form.querySelector('[name="kategori"]').value;
+        const email = form.querySelector('[name="email"]').value;
+        
+        if (!namaUMKM || !pemilik || !alamat || !noHp || !jamOperasional || !deskripsiUsaha) {
+          showToast('❌ Mohon lengkapi field wajib (Nama UMKM, Pemilik, Alamat, No HP, Jam Operasional, Deskripsi Usaha)', 'error');
+          return;
+        }
+        
+        // Ambil data produk (3 item)
+        const produk1 = { nama: form.querySelector('[name="produk_nama_1"]').value, harga: form.querySelector('[name="produk_harga_1"]').value, deskripsi: form.querySelector('[name="produk_deskripsi_1"]').value };
+        const produk2 = { nama: form.querySelector('[name="produk_nama_2"]').value, harga: form.querySelector('[name="produk_harga_2"]').value, deskripsi: form.querySelector('[name="produk_deskripsi_2"]').value };
+        const produk3 = { nama: form.querySelector('[name="produk_nama_3"]').value, harga: form.querySelector('[name="produk_harga_3"]').value, deskripsi: form.querySelector('[name="produk_deskripsi_3"]').value };
+        
+        const formData = {
+          nama_umkm: namaUMKM,
+          pemilik: pemilik,
+          alamat: alamat,
+          no_hp: noHp,
+          email: email || '-',
+          deskripsi_usaha: deskripsiUsaha,
+          kategori: kategori,
+          jam_operasional: jamOperasional,
+          daftar_produk: [produk1, produk2, produk3]
+        };
+        
+        console.log('✅ DATA UMKM BERHASIL DISIMPAN (simulasi):', formData);
+        console.table(formData.daftar_produk);
+        
+        // Notifikasi sukses dengan ringkasan menu
+        const daftarMenu = `${produk1.nama}, ${produk2.nama}, ${produk3.nama}`;
+        showToast(`✨ Berhasil! Data "${namaUMKM}" tersimpan. Menu: ${daftarMenu}. Cek console untuk detail.`, 'success');
+        
+        // Efek highlight pada form sebentar
+        const formContainer = document.querySelector('#umkmForm');
+        formContainer.style.transition = 'box-shadow 0.3s';
+        formContainer.style.boxShadow = '0 0 0 3px #2c7a4d, 0 25px 30px -12px rgba(0,0,0,0.2)';
+        setTimeout(() => { formContainer.style.boxShadow = ''; }, 800);
+      });
+      
+      // Tombol reset: pastikan form kembali ke nilai default awal (sesuai data yang dimasukkan di value)
+      const resetBtn = form.querySelector('button[type="reset"]');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', (e) => {
+          // Biarkan reset bawaan mengembalikan ke nilai asli dari HTML (sudah terisi data contoh)
+          // Tapi agar lebih rapi, kita beri notifikasi
+          setTimeout(() => {
+            showToast('🔄 Form telah direset ke data awal UMKM "bakso pak hafidz"', 'success');
+          }, 20);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
